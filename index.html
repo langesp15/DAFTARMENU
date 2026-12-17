@@ -97,7 +97,7 @@ $("kirim").onclick = () => {
   }
   const daftar = MENU.map((m, i) => jumlah[i] ? `- ${m[0]} x${jumlah[i]}` : "").filter(Boolean).join("\n");
   const catatan = $("catatan").value.trim();
-  const teks = `Halo mas ganteng, saya mau pesan:\n${daftar}\nTotal: ${rp(total())}\nPembayaran: ${bayar}\nNama: ${nama}\nAlamat: ${catatan ? "\nPesan untuk penjual: " + catatan : ""}`;
+  const teks = `Halo mas ganteng, saya mau pesan:\n${daftar}\nTotal: ${rp(total())}\nPembayaran: ${bayar}\nNama: ${catatan ? "\nPesan untuk penjual: " + catatan : ""}`;
   const url = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`;
   $("pesan").innerHTML = `<a href="${url}" target="_blank" rel="noopener" style="color:var(--leaf)">Buka WhatsApp</a>`;
 };
