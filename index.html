@@ -91,7 +91,6 @@ function ubah(i, n) {
 }
 $("kirim").onclick = () => {
   const nama = $("nama").value.trim();
-  const alamat = $("alamat").value.trim();
   const bayar = document.querySelector('input[name="bayar"]:checked')?.value;
   if (!total() || !nama || !alamat || !bayar) {
     $("pesan").textContent = "Pilih minimal satu menu, isi nama dan alamat, lalu pilih metode pembayaran.";
