@@ -90,15 +90,14 @@ function ubah(i, n) {
 }
 $("kirim").onclick = () => {
   const nama = $("nama").value.trim();
-  const alamat = $("alamat").value.trim();
   const bayar = document.querySelector('input[name="bayar"]:checked')?.value;
-  if (!total() || !nama || !alamat || !bayar) {
-    $("pesan").textContent = "Pilih minimal satu menu, isi nama dan alamat, lalu pilih metode pembayaran.";
+  if (!total() || !nama || !bayar) {
+    $("pesan").textContent = "Pilih minimal satu menu, isi nama, lalu pilih metode pembayaran.";
     return;
   }
   const daftar = MENU.map((m, i) => jumlah[i] ? `- ${m[0]} x${jumlah[i]}` : "").filter(Boolean).join("\n");
   const catatan = $("catatan").value.trim();
-  const teks = `Halo Podo Tresno, saya mau pesan:\n${daftar}\nTotal: ${rp(total())}\nPembayaran: ${bayar}\nNama: ${nama}\nAlamat: ${alamat}${catatan ? "\nPesan untuk penjual: " + catatan : ""}`;
+  const teks = `Halo mas ganteng, saya mau pesan:\n${daftar}\nTotal: ${rp(total())}\nPembayaran: ${bayar}\nNama: ${nama}\nAlamat: ${catatan ? "\nPesan untuk penjual: " + catatan : ""}`;
   const url = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`;
   $("pesan").innerHTML = `<a href="${url}" target="_blank" rel="noopener" style="color:var(--leaf)">Buka WhatsApp</a>`;
 };
