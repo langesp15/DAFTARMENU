@@ -117,7 +117,7 @@ $("kirim").onclick = () => {
   }
   const daftar = MENU.map((m, i) => jumlah[i] ? `- ${m[0]} x${jumlah[i]}` : "").filter(Boolean).join("\n");
   const catatan = $("catatan").value.trim();
-  const teks = `Halo mas ganteng, saya mau pesan:\n${daftar}\nTotal: ${rp(total())}\nPembayaran: ${bayar}\nNama: ${nama}\nAlamat: ${catatan ? "\nPesan untuk penjual: " + catatan : ""}`;
+  const teks = `Hallo, saya mau pesan:\n${daftar}\nTotal: ${rp(total())}\nPembayaran: ${bayar}\nNama: ${nama}\nAlamat: ${catatan ? "\nPesan untuk penjual: " + catatan : ""}`;
   const url = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`;
   $("pesan").textContent = "";
   window.location.href = url;
@@ -128,13 +128,15 @@ document.querySelectorAll('input[name="bayar"]').forEach(r => r.onchange = () =>
 const FOTO = [
   ["Ayam bakar", "mulai Rp16.000", "ayam-bakar.jpg"],
   ["Ayam penyet", "mulai Rp16.000", "ayam-penyet.jpg"],
+  ["Ayam bakar satu ekor", "Rp64.000", "satu-ekor.jpg"],
   ["Soto ayam", "mulai Rp15.000", "soto-ayam.jpg"],
   ["Soto ayam ceker", "Rp17.000", "soto-ceker.jpg"],
+  ["Soto ayam telor", "Rp17.000", "soto_telor.jpg"],
   ["Soto ayam komplit", "Rp21.000", "soto-komplit.jpg"],
   ["Tahu & tempe", "Rp2.000", "tahu-tempe.jpg"],
-  ["Ati bakar / goreng", "Rp3.000 - Rp5.000", "ati.jpg"],
+  ["Ati bakar / goreng", "Rp5.000 - Rp3.000", "ati.jpg"],
   ["Perkedel", "Rp3.000", "perkedel.jpg"],
-  ["Nasi", "Rp4.000 - Rp5.000", "nasi.jpg"]
+  ["Nasi box", "Rp22.000", "nasi-box.jpg"],
 ];
 $("grid").innerHTML = FOTO.map(f => `
   <figure>
