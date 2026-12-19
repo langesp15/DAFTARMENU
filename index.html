@@ -246,7 +246,7 @@ figcaption span{color:var(--kunyit);font-weight:700;font-size:.92rem}
 
 <div id="halaman-momen" hidden>
   <div class="wrap">
-    <h1 class="judul-halaman">Momen di Warung</h1>
+    <h1 class="judul-halaman">TENTANG</h1>
     <div class="grid" id="grid-momen"></div>
     <div class="aksi-bawah">
       <a class="btn" href="#">Pesan sekarang</a>
@@ -375,7 +375,7 @@ $("kirim").onclick = () => {
   }
   const daftar = MENU.map((m, i) => jumlah[i] ? `- ${m[0]} x${jumlah[i]}` : "").filter(Boolean).join("\n");
   const catatan = $("catatan").value.trim();
-  const teks = `Halo mas ganteng, saya mau pesan:\n${daftar}\nTotal: ${rp(total())}\nPembayaran: ${bayar}\nNama: ${nama}\nAlamat: ${catatan ? "\nPesan untuk penjual: " + catatan : ""}`;
+  const teks = `Hallo, saya mau pesan:\n${daftar}\nTotal: ${rp(total())}\nPembayaran: ${bayar}\nNama: ${nama}\nAlamat: ${catatan ? "\nPesan untuk penjual: " + catatan : ""}`;
   const url = `https://wa.me/${NOMOR_WA}?text=${encodeURIComponent(teks)}`;
   $("pesan").textContent = "";
   window.location.href = url;
